@@ -1,12 +1,12 @@
 use core::f32;
 use egui::{
-    layers::ShapeIdx, pos2, vec2, Pos2, Rangef, Rect, Response, Shape, Stroke, Ui, UiBuilder, Vec2,
-    WidgetText,
+    Pos2, Rangef, Rect, Response, Shape, Stroke, Ui, UiBuilder, Vec2, WidgetText, layers::ShapeIdx,
+    pos2, vec2,
 };
 
 use crate::{
-    node::NodeBuilder, rect_contains_visually, DirPosition, DragState, DropQuarter,
-    IndentHintStyle, Input, Node, NodeConfig, NodeId, TreeViewSettings, TreeViewState, UiData,
+    DirPosition, DragState, DropQuarter, IndentHintStyle, Input, Node, NodeConfig, NodeId,
+    TreeViewSettings, TreeViewState, UiData, node::NodeBuilder, rect_contains_visually,
 };
 
 #[derive(Clone)]
@@ -343,10 +343,10 @@ impl<'ui, NodeIdType: NodeId> TreeViewBuilder<'ui, NodeIdType> {
             if node_width > self.space_used.width() {
                 self.space_used.set_width(node_width);
             }
-        } else if self.space_used.bottom() > self.ui.clip_rect().bottom() {
-            if let Some(indent) = self.indents.last_mut() {
-                indent.extends_below_clip_rect = true;
-            }
+        } else if self.space_used.bottom() > self.ui.clip_rect().bottom()
+            && let Some(indent) = self.indents.last_mut()
+        {
+            indent.extends_below_clip_rect = true;
         }
         // Draw node dragged
         if self.state.is_dragged(&node.id) {
@@ -415,7 +415,7 @@ impl<'ui, NodeIdType: NodeId> TreeViewBuilder<'ui, NodeIdType> {
         let is_striped = self
             .settings
             .override_striped
-            .unwrap_or(self.ui.visuals().striped);
+            .unwrap_or(self.ui.visuals().grid.striped);
         if self.striped && is_striped {
             self.ui.painter().rect(
                 outer_rect,
@@ -995,10 +995,10 @@ impl<'ui, NodeIdType: NodeId> TreeViewBuilder<'ui, NodeIdType> {
             .is_some_and(|count| count == 0)
     }
     fn decrement_current_dir_child_count(&mut self) {
-        if let Some(dir_state) = self.stack.last_mut() {
-            if let Some(child_count) = &mut dir_state.child_count {
-                *child_count -= 1;
-            }
+        if let Some(dir_state) = self.stack.last_mut()
+            && let Some(child_count) = &mut dir_state.child_count
+        {
+            *child_count -= 1;
         }
     }
 

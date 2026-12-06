@@ -54,9 +54,9 @@ mod node;
 mod state;
 
 use egui::{
-    self, layers::ShapeIdx, vec2, Align, EventFilter, Id, Key, LayerId, Layout, Modifiers, NumExt,
-    Order, PointerButton, Popup, PopupAnchor, PopupKind, Pos2, Rangef, Rect, Response, Sense,
-    Shape, Ui, UiBuilder, Vec2,
+    self, Align, EventFilter, Id, Key, LayerId, Layout, Modifiers, NumExt, Order, PointerButton,
+    Popup, PopupAnchor, PopupKind, Pos2, Rangef, Rect, Response, Sense, Shape, Ui, UiBuilder, Vec2,
+    layers::ShapeIdx, vec2,
 };
 use std::{collections::HashSet, hash::Hash};
 
@@ -315,13 +315,13 @@ impl<'context_menu, NodeIdType: NodeId> TreeView<'context_menu, NodeIdType> {
                     position: position.clone(),
                     drop_marker_idx: builder_response.drop_marker_idx,
                 }))
-            } else if !builder_response.drop_on_self {
-                if let Some(position) = ui.ctx().pointer_latest_pos() {
-                    actions.push(Action::DragExternal(DragAndDropExternal {
-                        position,
-                        source: state.get_simplified_dragged().cloned().unwrap_or_default(),
-                    }));
-                }
+            } else if !builder_response.drop_on_self
+                && let Some(position) = ui.ctx().pointer_latest_pos()
+            {
+                actions.push(Action::DragExternal(DragAndDropExternal {
+                    position,
+                    source: state.get_simplified_dragged().cloned().unwrap_or_default(),
+                }));
             }
         }
         if builder_response.interaction.drag_stopped() {
@@ -332,13 +332,13 @@ impl<'context_menu, NodeIdType: NodeId> TreeView<'context_menu, NodeIdType> {
                     position,
                     drop_marker_idx: builder_response.drop_marker_idx,
                 }))
-            } else if !builder_response.drop_on_self {
-                if let Some(position) = ui.ctx().pointer_latest_pos() {
-                    actions.push(Action::MoveExternal(DragAndDropExternal {
-                        position,
-                        source: state.get_simplified_dragged().cloned().unwrap_or_default(),
-                    }));
-                }
+            } else if !builder_response.drop_on_self
+                && let Some(position) = ui.ctx().pointer_latest_pos()
+            {
+                actions.push(Action::MoveExternal(DragAndDropExternal {
+                    position,
+                    source: state.get_simplified_dragged().cloned().unwrap_or_default(),
+                }));
             }
         }
 
@@ -502,7 +502,7 @@ impl<'context_menu, NodeIdType: NodeId> TreeView<'context_menu, NodeIdType> {
 }
 
 #[allow(clippy::type_complexity)]
-fn draw_foreground<'context_menu, NodeIdType: NodeId>(
+fn draw_foreground<NodeIdType: NodeId>(
     ui: &mut Ui,
     id: Id,
     settings: &TreeViewSettings,
@@ -513,14 +513,16 @@ fn draw_foreground<'context_menu, NodeIdType: NodeId>(
     let interaction_rect = Rect::from_min_size(
         ui.cursor().min,
         vec2(
-            settings
-                .fill_available_width
-                .then_some(ui.available_width())
-                .unwrap_or(0.0),
-            settings
-                .fill_available_height
-                .then_some(ui.available_height())
-                .unwrap_or(0.0),
+            if settings.fill_available_width {
+                ui.available_width()
+            } else {
+                0.0
+            },
+            if settings.fill_available_height {
+                ui.available_height()
+            } else {
+                0.0
+            },
         )
         .at_least(vec2(settings.min_width, settings.min_height))
         .at_least(vec2(state.min_width, state.last_height))

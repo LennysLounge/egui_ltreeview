@@ -14,7 +14,9 @@ use uuid::Uuid;
 
 #[cfg(not(target_arch = "wasm32"))]
 fn main() -> Result<(), eframe::Error> {
-    env::set_var("RUST_BACKTRACE", "1");
+    unsafe {
+        env::set_var("RUST_BACKTRACE", "1");
+    };
     //env_logger::init(); // Log to stderr (if you run with `RUST_LOG=debug`).
     let options = eframe::NativeOptions {
         ..Default::default()
@@ -490,10 +492,10 @@ fn show_settings(ui: &mut Ui, settings: &mut Settings) {
         ui.checkbox(&mut settings.scroll_vertical, "");
         ui.end_row();
         ui.label("Striped:");
-        let mut striped = ui.global_style().visuals.striped;
+        let mut striped = ui.global_style().visuals.grid.striped;
         ui.checkbox(&mut striped, "");
         ui.global_style_mut(|style| {
-            style.visuals.striped = striped;
+            style.visuals.grid.striped = striped;
         });
         ui.end_row();
         ui.label("Show size:");
@@ -548,14 +550,15 @@ fn show_settings(ui: &mut Ui, settings: &mut Settings) {
             let mut override_enabled = settings.override_striped.is_some();
             if ui.checkbox(&mut override_enabled, "").changed() {
                 if override_enabled {
-                    settings.override_striped = Some(ui.visuals().striped);
+                    settings.override_striped = Some(ui.visuals().grid.striped);
                 } else {
                     settings.override_striped = None;
                 }
             };
             ui.add_enabled_ui(override_enabled, |ui| {
-                let mut override_striped_value =
-                    settings.override_striped.unwrap_or(ui.visuals().striped);
+                let mut override_striped_value = settings
+                    .override_striped
+                    .unwrap_or(ui.visuals().grid.striped);
                 let res = ui.checkbox(&mut override_striped_value, "");
                 if res.changed() && override_enabled {
                     settings.override_striped = Some(override_striped_value);

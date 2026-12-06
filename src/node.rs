@@ -1,6 +1,6 @@
 use egui::{
-    emath, pos2, remap, vec2, Align, CursorIcon, Id, Label, Layout, Popup, PopupAnchor, PopupKind,
-    Pos2, Rect, Shape, Stroke, Ui, UiBuilder, Vec2, WidgetText,
+    Align, CursorIcon, Id, Label, Layout, Popup, PopupAnchor, PopupKind, Pos2, Rect, Shape, Stroke,
+    Ui, UiBuilder, Vec2, WidgetText, emath, pos2, remap, vec2,
 };
 
 use crate::{NodeId, RowLayout, TreeViewSettings};
@@ -540,8 +540,14 @@ impl<'config, NodeIdType: NodeId> Node<'config, NodeIdType> {
         let mut max_width = if settings.max_width.is_infinite() {
             f32::INFINITY
         } else {
-            debug_assert!(row_rect.width().is_finite(), "tree view max width is finite but row rect width was infinit, that cant be and is bug");
-            debug_assert!(ui.available_width().is_finite(), "tree view width is finite but row available width was infinit, that cant be and is bug");
+            debug_assert!(
+                row_rect.width().is_finite(),
+                "tree view max width is finite but row rect width was infinit, that cant be and is bug"
+            );
+            debug_assert!(
+                ui.available_width().is_finite(),
+                "tree view width is finite but row available width was infinit, that cant be and is bug"
+            );
             settings.max_width - (row_rect.width() - ui.available_width())
         };
 
@@ -586,7 +592,7 @@ impl<'config, NodeIdType: NodeId> Node<'config, NodeIdType> {
         *label_rect.left_mut() += label_ui.min_rect().width();
 
         NodeResponse {
-            closer_rect: closer_rect,
+            closer_rect,
             indent_anchor: closer_rect
                 .or(icon_rect)
                 .unwrap_or(label_ui.min_rect())
