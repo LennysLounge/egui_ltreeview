@@ -1,7 +1,7 @@
 [package]
 name = "egui_ltreeview"
 version = "0.10.1-dev"
-edition = "2021"
+edition = "2024"
 authors = ["Leonard Schüngel <schuengel.leonard@gmail.com>"]
 license = "MIT"
 description = "A tree view widget for egui"
@@ -14,13 +14,13 @@ include = ["src/**/*.rs", "Cargo.toml", "LICENSE", "src/doc/doc.md"]
 features = ["doc"]
 
 [dependencies]
-egui = { version = "0.37", default-features = false }
+egui = { version = "0.38", default-features = false }
 serde = { version = "1", features = ["derive"], optional = true }
 make_table_of_contents = { path = "make_table_of_contents", version = "0.1", optional = true }
 
 [dev-dependencies]
-eframe = "0.37"
-egui_extras = { version = "0.37", features = ["all_loaders"] }
+eframe = "0.38"
+egui_extras = { version = "0.38", features = ["all_loaders"] }
 uuid = { version = "1", features = ["v4"] }
 
 [target.'cfg(target_arch = "wasm32")'.dev-dependencies]

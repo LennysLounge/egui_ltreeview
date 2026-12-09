@@ -147,10 +147,10 @@ impl<NodeIdType: NodeId> TreeViewState<NodeIdType> {
     }
 
     pub(crate) fn prune_selection_to_single_id(&mut self) {
-        if self.selected.len() > 1 {
-            if let Some(new_selection) = &self.selection_pivot {
-                self.set_one_selected(new_selection.clone());
-            }
+        if self.selected.len() > 1
+            && let Some(new_selection) = &self.selection_pivot
+        {
+            self.set_one_selected(new_selection.clone());
         }
     }
     pub(crate) fn get_simplified_dragged(&self) -> Option<&Vec<NodeIdType>> {

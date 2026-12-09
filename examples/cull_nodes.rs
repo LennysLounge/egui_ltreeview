@@ -1,7 +1,7 @@
 #[path = "data.rs"]
 mod data;
 
-use egui::{vec2, Color32, Rect, Sense, ThemePreference, UiBuilder};
+use egui::{Color32, Rect, Sense, ThemePreference, UiBuilder, vec2};
 use egui_ltreeview::TreeView;
 
 fn main() -> Result<(), eframe::Error> {
