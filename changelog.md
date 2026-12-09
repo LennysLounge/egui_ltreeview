@@ -1,4 +1,4 @@
-# v.0.10.1-dev
+# v.0.11.0
 
 ### New features:
 * Added actions `DirOpened(NodeIdType)` and `DirClosed(NodeIdType)` which are produced whenever a directory toggles its openness state. Closes #63.
@@ -7,6 +7,9 @@
 * Fixes a panic when shrinking the tree view horizontally to zero width. Closes #64
 
 ### Changes:
+* Update egui to 0.38. Thanks to @dolezvo1
+* Updated rust edition to 2024 thanks to @dolezvo1
+* The striped styling in egui was split into grid striping and table striping. The tree view will use the grid striping setting unless overwritten.
 
 # v0.10.0
 

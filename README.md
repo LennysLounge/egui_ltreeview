@@ -44,7 +44,8 @@ It also contains a [`playground`](https://github.com/LennysLounge/egui_ltreeview
 
 |egui Version   | compatible up to
 |--------------:|-----------------:
-|0.37           | current
+|0.38           | current
+|0.37           | up to 0.10.0
 |0.36           | up to 0.9.0
 |0.35           | up to 0.8.0
 |0.34           | up to 0.7.1
